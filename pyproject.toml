@@ -1,0 +1,36 @@
+[project]
+name = "letters"
+version = "0.1.0"
+description = "How many numbers does a handwritten letter need? Autoencoder experiments on EMNIST."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["matplotlib", "numpy", "torch"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/letters"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n auto"
+
+# On Linux (CI), use the small CPU build of PyTorch instead of the CUDA one.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
