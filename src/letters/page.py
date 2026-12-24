@@ -20,6 +20,10 @@ SEED = 0
 SAMPLES = [("A", 5), ("B", 1), ("G", 9), ("K", 3), ("R", 9), ("S", 4), ("W", 4), ("Z", 4)]
 
 
+def sample(d, letter: str, i: int) -> torch.Tensor:
+    return d.test[(d.test_y == ord(letter) - 65).nonzero()[i, 0]]
+
+
 def main():
     d = load()
     models = OUT / "models"
@@ -38,8 +42,7 @@ def main():
 
     letters = []
     for letter, i in SAMPLES:
-        image = d.test[(d.test_y == ord(letter) - 65).nonzero()[i, 0]]
-        pixels = base64.b64encode(image.numpy().tobytes()).decode()
+        pixels = base64.b64encode(sample(d, letter, i).numpy().tobytes()).decode()
         letters.append({"letter": letter, "pixels": pixels})
     (OUT / "samples.json").write_text(json.dumps(letters))
 

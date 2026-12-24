@@ -45,6 +45,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npx playwright install --with-deps chromium webkit
+        timeout-minutes: 5 # normally 35 seconds, but it can hang
       - run: npm run e2e
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.ref == 'refs/heads/main'

@@ -69,3 +69,22 @@ test('a model that does not load gives a message, and the next try works', async
   await expect(page.locator('#status')).toHaveText('')
   await expect.poll(() => ink(page, '#out')).toBeGreaterThan(20)
 })
+
+test('a slow model shows that it is loading', async ({ page }) => {
+  let release = () => {}
+  const held = new Promise<void>((done) => { release = done })
+  await page.route('**/ann-32.bin', async (r) => { await held; await r.continue() })
+  await page.getByRole('button', { name: 'Dense network' }).click()
+  await expect(page.locator('#status')).toHaveText('Loading the model')
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(page.locator('#status')).toHaveText('')
+  await page.locator('#samples').getByRole('button', { name: 'K' }).click()
+  await expect(page.locator('#status')).toHaveText('Loading the model')
+  release()
+  await expect(page.locator('#status')).toHaveText('')
+})
+
+test('fits a 320 pixel screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
