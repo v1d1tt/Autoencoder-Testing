@@ -1,0 +1,1 @@
+{"encoder": [{"op": "linear", "cin": 784, "cout": 128, "w": 0, "b": 100352}], "decoder": [{"op": "linear", "cin": 128, "cout": 784, "w": 100480, "b": 200832}, {"op": "clamp"}]}
