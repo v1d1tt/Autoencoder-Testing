@@ -1,0 +1,1 @@
+{"encoder": [{"op": "linear", "cin": 784, "cout": 6, "w": 0, "b": 4704}, {"op": "relu"}, {"op": "linear", "cin": 6, "cout": 4, "w": 4710, "b": 4734}], "decoder": [{"op": "linear", "cin": 4, "cout": 784, "w": 4738, "b": 7874}, {"op": "sigmoid"}]}

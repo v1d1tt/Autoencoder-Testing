@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How many numbers does a handwritten letter need?</title>
+    <meta name="description" content="Draw a letter. A small neural network squeezes it into a few numbers and redraws it, all in your browser." />
+    <link rel="canonical" href="https://v1d1tt.github.io/Autoencoder-Testing/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://v1d1tt.github.io/Autoencoder-Testing/" />
+    <meta property="og:title" content="How many numbers does a handwritten letter need?" />
+    <meta property="og:description" content="Draw a letter and watch a small neural network squeeze it into a few numbers, then redraw it." />
+    <meta property="og:image" content="https://v1d1tt.github.io/Autoencoder-Testing/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1714" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%235fd3a2' d='M0 0C5 0 4 6 8 6s3-6 8-6v16c-5 0-4-6-8-6s-3 6-8 6z'/></svg>" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>How many numbers does a handwritten letter need?</h1>
+      <p class="lead">Draw a letter. It is squeezed into <span class="n">32</span> numbers, then redrawn from only those numbers.</p>
+
+      <div class="flow">
+        <div class="pad">
+          <canvas id="pad" width="280" height="280" role="img" aria-label="Drawing area. You can also pick a sample letter below."></canvas>
+          <span id="hint" hidden>Draw here</span>
+        </div>
+        <div class="neck">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="neck" /></svg>
+          <div id="code" role="img" aria-label="The numbers that are kept"></div>
+        </div>
+        <canvas id="out" width="28" height="28" role="img" aria-label="The redrawn letter"></canvas>
+      </div>
+
+      <div class="controls">
+        <output class="big n" for="size">32</output>
+        <div>
+          <label for="size">numbers, from 784 pixels</label>
+          <input id="size" type="range" min="0" max="5" value="3" aria-valuetext="32 numbers" />
+        </div>
+      </div>
+      <div class="picks">
+        <fieldset>
+          <legend>Start from a letter</legend>
+          <div class="row"><span id="samples"></span><button id="clear" type="button">Clear</button></div>
+        </fieldset>
+        <fieldset>
+          <legend>Redraw it with</legend>
+          <div class="row" id="models"></div>
+        </fieldset>
+      </div>
+      <p id="status" role="status"></p>
+
+      <section class="split">
+        <div>
+        <h2>Now swap the numbers</h2>
+        <p>Here both models get your letter, but the numbers of another letter. If a model really uses its numbers, it must draw the other letter.</p>
+        <fieldset>
+          <legend>Take the numbers from</legend>
+          <div class="row" id="others"></div>
+        </fieldset>
+        </div>
+        <div class="swap">
+          <figure>
+            <canvas id="swap-plain" width="28" height="28" role="img" aria-label="Plain model, swapped numbers"></canvas>
+            <figcaption><strong>Plain model.</strong> Everything must pass through the numbers, so the letter changes.</figcaption>
+          </figure>
+          <figure>
+            <canvas id="swap-skip" width="28" height="28" role="img" aria-label="Skip model, swapped numbers"></canvas>
+            <figcaption><strong>Model with skip connections.</strong> The details go around the numbers, so almost nothing changes.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Walk from one letter to the other</h2>
+        <p>The numbers move in small steps from your letter to the other letter. Each step is redrawn by the convolutional network.</p>
+        <div id="walk"></div>
+      </section>
+
+      <footer>
+        <p>Everything runs in your browser. Your drawing is not sent anywhere.</p>
+        <p><a href="https://github.com/v1d1tt/Autoencoder-Testing">Code, method and all results on GitHub</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

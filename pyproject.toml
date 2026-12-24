@@ -3,6 +3,7 @@ name = "letters"
 version = "0.1.0"
 description = "How many numbers does a handwritten letter need? Autoencoder experiments on EMNIST."
 readme = "README.md"
+license = "BSD-3-Clause"
 requires-python = ">=3.12"
 dependencies = ["matplotlib", "numpy", "torch"]
 
