@@ -68,12 +68,15 @@ async function redraw() {
   $<HTMLElement>('#hint').hidden = letter !== null
   if (!letter) {
     target = new Float32Array(784)
+    $('#status').textContent = ''
     showCode(null)
     for (const c of document.querySelectorAll<HTMLCanvasElement>('.swap canvas, #walk canvas')) paint(c, target)
     if (!frame) glide()
     return
   }
   const x = letter
+  // Say so only when it takes long enough to notice.
+  const wait = setTimeout(() => { if (mine === turn) $('#status').textContent = 'Loading the model' }, 200)
   try {
     const [model, plain, skip] = await Promise.all([loadModel(`${kind}-${n}`), loadModel('cnn-32'), loadModel('skip-32')])
     if (mine !== turn) return
@@ -92,6 +95,8 @@ async function redraw() {
     $('#status').textContent = ''
   } catch {
     if (mine === turn) $('#status').textContent = 'A model did not load. Check your connection, then move the slider to try again.'
+  } finally {
+    clearTimeout(wait)
   }
 }
 
