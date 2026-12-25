@@ -88,3 +88,9 @@ test('fits a 320 pixel screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+test('the page cannot send data to another site', async ({ page }) => {
+  const sent = await page.evaluate(() => fetch('https://example.com/', { mode: 'no-cors' }).then(() => true, () => false))
+  expect(sent).toBe(false)
+  expect(errors.join()).toContain('Content Security Policy')
+})
