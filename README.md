@@ -2,7 +2,7 @@
 
 About 32. A 28×28 picture of a letter is 784 numbers. My best model squeezes it into 32 and redraws it, and a separate classifier still reads 93% of the redrawn letters. It reads 94.6% of the real ones.
 
-**[Try it in your browser](https://viditarora.me/Autoencoder-Testing/)**: draw a letter, choose how many numbers to keep, and see what comes back.
+**[Try it in your browser](https://letters.viditarora.me/)**: draw a letter, choose how many numbers to keep, and see what comes back.
 
 https://github.com/user-attachments/assets/ec581ba4-8d5b-431a-a45c-8903d87c4d58
 
